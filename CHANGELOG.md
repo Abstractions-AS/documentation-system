@@ -4,6 +4,16 @@ What changes for the people who use the packages: what you can do now, what beha
 
 ## Unreleased
 
+## 1.0.1 (2026-12-06)
+
+### Fixed
+
+- **A static page of a site renders in the frame** (a page without a render mode, as one with `[ExcludeFromInteractiveRouting]` where the
+  site's `App.razor` gives it none): it failed in the frame's layout and in the documentation's pages, with "The registered callback
+  PersistProperty must be associated with a component or define an explicit render mode type during registration", as they persisted the menu
+  and the page for the browser with `[PersistentState]`, which needs a render mode. They persist them only for a page that has one now. A site
+  that wants a static page gives it no render mode in `App.razor`: `HttpContext.AcceptsInteractiveRouting() ? <its render mode> : null`.
+
 ## 1.0.0 (2026-12-05)
 
 The first version: `Abstractions.Documentation.Packaging` on the public Abstractions feed, and `Abstractions.Documentation` and
