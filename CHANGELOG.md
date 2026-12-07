@@ -4,6 +4,30 @@ What changes for the people who use the packages: what you can do now, what beha
 
 ## Unreleased
 
+## 1.1.0 (2026-12-07)
+
+### To adopt
+
+- **Does a library have components meant for a static page?** Put their examples on a page with `render: static`, as the skill
+  (`abstractions-documentation`, "Live examples") says.
+
+### Added
+
+- **Static pages** (`proposals/released/static-pages.md`): a page with `render: static` in its front matter, or a Razor page of the documentation with .NET's
+  `[ExcludeFromInteractiveRouting]`, is rendered without a render mode, whatever the navbar's render mode says, for components meant for a static page
+  (a form that the browser posts, a chart rendered on the server). The navbar's render mode shows Static, disabled. The examples' tabs, the coloring of
+  the code, the `#` links of the headings and "On this page" work without .NET, through the documentation's script, which Blazor loads by itself
+  (`Abstractions.Documentation.lib.module.js`); the settings bar is left out, and an example shows its parameters' initial values. Coming to a static
+  page from an interactive one loads it anew; leaving it, enhanced navigation brings the next page in. `DocumentationEntry.IsStatic` says which pages
+  are, and `DocumentationRendering.PageAsync` gives them no render mode.
+- **The browser checks of a static page** (`Abstractions.Documentation.Checks`): `static.page` and `static.navigation`, on a site that has one, which
+  the checks find (or `--static-page` with `--to-static-page`).
+
+### Changed
+
+- **`Example` and `MarkdownDocument` read `RendererInfo`**, to know a static page. A bUnit test that renders them sets it:
+  `context.Renderer.SetRendererInfo(new RendererInfo("Server", isInteractive: true))`.
+
 ## 1.0.1 (2026-12-06)
 
 ### Fixed

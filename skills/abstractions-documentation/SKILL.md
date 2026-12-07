@@ -58,6 +58,7 @@ What the page is about, in a sentence or two, for the reader who arrives here.
     and in the site's overviews. Every page has one.
   - `title`: only when the title in the menu differs from the `# ` heading.
   - `category`: only when it is not the folder.
+  - `render: static`: only on a page whose examples are meant for a static page (see [live examples](#live-examples)).
   - A library can read keys of its own, which its repository describes.
 - **One `# ` heading**, the title, right after the front matter. Then `##` sections, and `###` below them. A page with two or more `##` sections gets
   "On this page" on the site, from its `##` and `###` headings. The id of a heading is its text in lower case, with `-` for spaces
@@ -109,6 +110,16 @@ A library of Blazor components shows its components running, beside their code: 
 The build writes the code block below the marker. On the site, the example is shown in tabs: Preview, Code (its file) and HTML (what it rendered).
 An example's `[Parameter]` properties become settings above the tabs. See
 [references/documentation-library.md](references/documentation-library.md#examples).
+
+**A static page.** A component meant for a page without a render mode (the fields of a form that the browser posts, a chart rendered on the server)
+is shown on a page with `render: static` in its front matter (a Razor page: .NET's `[ExcludeFromInteractiveRouting]`): the site renders it without a
+render mode, whatever the navbar's render mode says. An example on an interactive page can not show it, as Blazor renders a component in the render mode
+of the page around it. Use it only for such components; a page of the others stays interactive, so that they can be tried in each render mode.
+
+- The tabs work without .NET there; the settings bar is left out, so the example shows its point with its parameters' initial values.
+- A form posts to the page's own address: name it after its example (`FormName="forms-static-field"`), as every form of the page posts there.
+- The page's text says what static means for its examples: that they run on the server only, and what the reader sees of it (a post, the page coming
+  back).
 
 ## Package READMEs
 

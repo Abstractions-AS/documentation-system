@@ -39,6 +39,8 @@ What the page is about, in a sentence or two.
   - `order`: the place of the page among the pages of its folder, 100 when it is left out; pages of the same order are in the order of their titles.
   - `summary`: one sentence about what the page is for. The lists of the index pages and the boxes of a site show it.
   - `title`: only when the title in the menu is not the `# ` heading; `category`: only when it is not the folder.
+  - `render: static`: only for a page whose examples are meant for a static page, as a form that the browser posts; a site renders it without a render
+    mode (see [live examples](examples.md#on-a-static-page)).
 - **One `# ` heading**, the title, then `##` sections and `###` below them. A page with two or more `##` sections gets "On this page".
 
 ## Folders and index pages

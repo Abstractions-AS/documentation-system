@@ -25,6 +25,7 @@ Code, its file; and HTML, what it rendered.
 
 - [Settings](#settings)
 - [On the site](#on-the-site)
+- [On a static page](#on-a-static-page)
 <!-- /navigation -->
 
 ## Settings
@@ -52,6 +53,21 @@ library registers an `IExampleSettingType` for them in its `SettingTypes`, as a 
 
 The navbar of a page whose library has examples has the options: the library's switches (as a version of a CSS framework), the render mode and prerendering, in
 a dropdown. The examples can be tried in each render mode. The pages of a library without examples have none, and are rendered in Auto.
+
+## On a static page
+
+Some components are meant for a static page, one without a render mode, as the fields of a form that the browser posts. Their examples go on a page
+with `render: static` in its front matter (a Razor page: .NET's `[ExcludeFromInteractiveRouting]`), which a site renders without a render mode, whatever
+the navbar's render mode says; the navbar shows Static. An interactive example can not show them: Blazor renders a component in the render mode of the
+page around it.
+
+- **The tabs work without .NET**: the site's script switches them, colors the code, and fills the HTML tab from the preview.
+- **No settings**: the settings bar sets the parameters as the reader goes, which a static page can not. The example shows its point with the parameters'
+  initial values, so give it the ones it needs.
+- **A form posts to the page's own address**, and the site renders the page again with the result. Name each form after its example
+  (`FormName="forms-static-field"`), as every form of the page posts to that address; `Enhance` updates the page in place.
+- **Say on the page what static means for its examples**: that they run on the server only, and what the reader sees of that (a post, a page that
+  comes back).
 
 <!-- navigation -->
 ---
