@@ -4,6 +4,13 @@ What changes for the people who use the packages: what you can do now, what beha
 
 ## Unreleased
 
+## 1.1.1 (2026-12-07)
+
+### Added
+
+- **A readable label for an example's setting**: `[DisplayName("…")]` (System.ComponentModel) on a parameter of an example labels its control in the
+  settings bar, in place of the parameter's name (`ExampleSetting.DisplayName`).
+
 ## 1.1.0 (2026-12-07)
 
 ### To adopt

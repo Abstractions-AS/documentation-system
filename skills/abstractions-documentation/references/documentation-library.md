@@ -131,7 +131,8 @@ missing example is a warning of the build.
 - **Settings**: each `[Parameter]` property of the example becomes a control above its tabs, whose value the preview gets: a `bool` is a switch,
   an enum a dropdown, a `[Flags]` enum a checkbox per flag, a `bool?` a dropdown with None, a `string` a text field and an `int` a number field.
   Other types are left out, unless the library registers an `IExampleSettingType` for them in `SettingTypes`. The initial value of the property is
-  the initial value of the setting, and `[Description("…")]` (System.ComponentModel) is its tooltip.
+  the initial value of the setting; the control is labelled by the property's name, or by `[DisplayName("…")]` when the name does not read well, and
+  `[Description("…")]` is its tooltip (both System.ComponentModel).
 - `[ExampleChoices(...)]` gives a `string` or an `int` a few values as a dropdown instead of a field (`null` shows as None), and narrows an enum to
   the values that have an effect. Prefer it to a free field; the initial value is one of the choices.
 - Name a setting after what it sets (`NavbarColor`, `IconSize`), not `Color` or `Size`, which would hide types of the same names in the example.

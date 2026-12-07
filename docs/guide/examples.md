@@ -41,8 +41,9 @@ Each `[Parameter]` property of an example is a control above its tabs, whose val
 | `string` | A text field |
 | `int` | A number field |
 
-The property's initial value is the setting's, and `[Description("...")]` (System.ComponentModel) is its tooltip. Other types are left out, unless the
-library registers an `IExampleSettingType` for them in its `SettingTypes`, as a library of components does for a color type of its own.
+The property's initial value is the setting's, the control is labelled by its name, or by `[DisplayName("...")]`, and `[Description("...")]` is its
+tooltip (both System.ComponentModel). Other types are left out, unless the library registers an `IExampleSettingType` for them in its `SettingTypes`,
+as a library of components does for a color type of its own.
 
 - `[ExampleChoices(...)]` gives a `string` or an `int` a few values, as a dropdown rather than a field (`null` is None), and narrows an enum to the values
   that have an effect.
